@@ -1,0 +1,13 @@
+record_id,date,campaign_id,campaign_name,channel,impressions,clicks,conversions,spend_eur,revenue_eur
+R0124,2026-12-12,C001,Brand Awareness,Google Ads,1631,44,3,80.65,152.67
+R0125,2026-12-12,C002,Product Promotion,Google Ads,12443,672,33,720.48,869.25
+R0126,2026-12-12,C003,Retargeting,Google Ads,8084,344,21,623.57,1828.17
+R0127,2026-12-12,C004,Brand Awareness,Meta Ads,8111,267,5,114.02,168.59
+R0128,2026-12-12,C005,Product Promotion,Meta Ads,3514,60,3,64.10,237.18
+R0129,2026-12-12,C006,Retargeting,Meta Ads,10784,689,24,378.97,706.73
+R0130,2026-12-12,C007,Brand Awareness,TikTok Ads,10490,160,14,261.52,640.24
+R0131,2026-12-12,C008,Product Promotion,TikTok Ads,2262,90,2,149.57,131.81
+R0132,2026-12-12,C009,Retargeting,TikTok Ads,11645,559,12,714.14,960.98
+R0133,2026-12-12,C010,Brand Awareness,LinkedIn Ads,12852,380,21,534.62,770.22
+R0134,2026-12-12,C011,Product Promotion,LinkedIn Ads,14899,242,9,410.44,393.92
+R0135,2026-12-12,C012,Retargeting,LinkedIn Ads,12932,283,17,523.31,1081.84

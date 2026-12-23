@@ -1,0 +1,83 @@
+{
+  "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {},
+  "variables": {},
+  "resources": [
+    {
+      "name": "pl_marketing_daily",
+      "type": "pipelines",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "activities": [
+          {
+            "name": "Bronze_Ingestion",
+            "description": "Load raw CSV data into the Bronze Delta table",
+            "type": "TridentNotebook",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "typeProperties": {
+              "notebookId": "<BRONZE_NOTEBOOK_ID>",
+              "workspaceId": "<BRONZE_WORKSPACE_ID>"
+            }
+          },
+          {
+            "name": "Silver_Transformation",
+            "description": "Clean, validate and transform Bronze data",
+            "type": "TridentNotebook",
+            "dependsOn": [
+              {
+                "activity": "Bronze_Ingestion",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "typeProperties": {
+              "notebookId": "<SILVER_NOTEBOOK_ID>",
+              "workspaceId": "<SILVER_WORKSPACE_ID>"
+            }
+          },
+          {
+            "name": "Gold_Aggregation",
+            "description": "Aggregate cleaned data and calculate KPIs",
+            "type": "TridentNotebook",
+            "dependsOn": [
+              {
+                "activity": "Silver_Transformation",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "typeProperties": {
+              "notebookId": "<GOLD_NOTEBOOK_ID>",
+              "workspaceId": "<GOLD_WORKSPACE_ID>"
+            }
+          }
+        ]
+      },
+      "dependsOn": []
+    }
+  ]
+}
